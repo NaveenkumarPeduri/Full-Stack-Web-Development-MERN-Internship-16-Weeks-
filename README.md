@@ -1,368 +1,24 @@
-# Weather & Study Planner Pro (Week 2 Deliverable)
+# Full Stack Web Development – MERN Internship (16 Weeks)
 
-> **Disclaimer:** Weather readings are loaded from local static JSON fixtures (`weather-guntur.json`, `weather-hyderabad.json`). They are simulated test data, not a live weather forecast.
+This repository contains my weekly assignments and practical projects completed during a **16-week Full Stack Web Development Internship**.
 
-## Enhancements Included
-- **Weather Dashboard:** Temperature hero display, dynamic weather icon, humidity/wind badges, loading & error states, and `AbortController` race-condition protection.
-- **Task Manager:** Priorities (`High`, `Medium`, `Low`), keyword search, completion progress bar, **Clear Completed**, **Undo Delete** toast notifications, and **Dark/Light Mode** persistence.
-- **Unit Tests (`test.html`):** Covers empty arrays, filtering by status and search query, immutability, and `localStorage` schema validation.
+The internship focuses on building responsive user interfaces, developing interactive web applications, creating backend services, integrating databases and deploying full-stack applications using modern web technologies.
 
-## How to Run
-1. Extract this folder and open a terminal inside `week-2-pro-v2/`.
-2. Start a local server:
-   ```bash
-   npx --yes http-server . -p 8080 -c-1
-   ```
-3. Visit `http://127.0.0.1:8080` for the app and `http://127.0.0.1:8080/test.html` for the automated unit tests.
-# Full-Stack-Web-Development-MERN-Internship-16-Weeks-
+## Technologies Covered
 
-# 🚀 16-Week Full Stack Web Development Internship
-
-Welcome to my **16-Week Full Stack Web Development Internship** repository!
-
-This repository documents my learning journey, weekly assignments, practical implementations, and project deliverables throughout the internship.
-
-The internship focuses on building modern, responsive, and scalable web applications using the MERN Stack and Next.js, covering frontend development, backend development, database management, authentication, API integration, and deployment.
-
-## 🎯 Internship Objectives
-
-- Develop responsive and user-friendly web interfaces.
-- Understand modern JavaScript (ES6+) concepts.
-- Build dynamic frontend applications using React.js and Next.js.
-- Develop RESTful APIs using Node.js and Express.js.
-- Work with MongoDB and PostgreSQL databases.
-- Implement secure authentication and authorization using JWT.
-- Integrate payment gateways such as Razorpay.
-- Develop real-time applications such as chat systems.
-- Understand Docker and application deployment.
-- Build practical, production-oriented full-stack projects.
-
-## 🛠️ Technologies Covered During the Internship
-
-| Category | Technologies |
-|---|---|
-| Frontend | HTML5, CSS3, Tailwind CSS |
-| Programming Language | JavaScript (ES6+) |
-| Frontend Frameworks | React.js, Next.js |
-| Backend | Node.js, Express.js |
-| Databases | MongoDB, PostgreSQL |
-| Authentication | JWT |
-| Payment Integration | Razorpay |
-| Real-Time Applications | Real-Time Chat |
-| Containerization | Docker |
-| Version Control | Git and GitHub |
+- HTML5, CSS3 and Tailwind CSS
+- JavaScript (ES6+)
+- React.js and React Router
+- Node.js and Express.js
+- MongoDB and PostgreSQL
+- REST APIs and JWT Authentication
+- Git and GitHub
+- Docker and deployment
+- Next.js
 
 ---
 
-# 📅 Weekly Internship Deliverables
-
-## ✅ Week 1 – Responsive Landing Page Development
-
-### Project: College Technical Club Landing Page
-
-### 📌 Project Overview
-
-The first week's assignment focused on designing and developing a responsive landing page for a college technical club using HTML5 and Tailwind CSS.
-
-The objective was to understand the fundamentals of web development, semantic HTML structure, responsive layouts, CSS Flexbox, CSS Grid, and form design.
-
-The landing page represents a college technical community named **Apex Developers Club**, providing information about club activities, upcoming events, membership registration, and contact details.
-
-### 🎯 Objectives
-
-- Understand HTML5 document structure.
-- Implement semantic HTML elements.
-- Design responsive navigation using Flexbox.
-- Create responsive event cards using CSS Grid.
-- Develop a student membership form.
-- Design a contact information section.
-- Apply Tailwind CSS utility classes.
-- Improve accessibility and responsiveness.
-
-### 🛠️ Technologies Used
-
-| Technology | Purpose |
-|---|---|
-| HTML5 | Webpage structure |
-| Tailwind CSS | Styling and responsive design |
-| CSS Flexbox | Navigation and flexible layouts |
-| CSS Grid | Responsive event cards |
-| Visual Studio Code | Code editing |
-| Git and GitHub | Version control |
-
-### ✨ Key Features
-
-**1. Responsive Navigation Bar**
-- Apex Developers Club branding.
-- Navigation links for Events, Join Club, and Contact.
-- Flexible alignment using Flexbox.
-
-**2. Hero Section**
-- Introduction to the technical club.
-- Club activities and objectives.
-- Apply for Membership button.
-- Responsive two-column layout.
-
-**3. Upcoming Events Section**
-
-Includes four sample technical events:
-
-- Accessible Web Foundations.
-- Open-Source Contribution Night.
-- Linux & Self-Hosting Basics.
-- Student Project Showcase.
-
-**4. Club Membership Form**
-- Full Name field.
-- College Email field.
-- Registration button.
-- HTML5 form validation.
-
-**Note:** The membership form is a static frontend mockup. Submitted registration information is not stored in a database or sent to a backend server.
-
-**5. Contact Information**
-- Club contact email.
-- Club room information.
-- Student coordinator office hours.
-
-**6. Accessibility and Responsive Design**
-- Semantic HTML elements.
-- Proper form labels.
-- Keyboard-visible focus indicators.
-- Skip-to-main-content navigation link.
-- Responsive layouts for mobile, tablet, and desktop.
-
-### 📂 Project Structure
-
-```text
-week-01/
-│
-├── index.html
-├── input.css
-├── output.css
-├── package.json
-└── package-lock.json
-```
-
-### ⚙️ Installation and Execution
-
-**Step 1: Navigate to the project folder**
-
-```bash
-cd week-01
-```
-
-**Step 2: Install dependencies**
-
-```bash
-npm install
-```
-
-**Step 3: Generate Tailwind CSS**
-
-```bash
-npx @tailwindcss/cli -i ./input.css -o ./output.css --watch
-```
-
-**Step 4: Run the application**
-
-Open `index.html` in your browser.
-
-### 📚 Concepts Learned
-
-- HTML5 structure and semantic elements.
-- Tailwind CSS utility-first styling.
-- Responsive web design.
-- CSS Flexbox and Grid.
-- HTML5 form elements and validation.
-- Web accessibility.
-- Project organization and Git workflow.
-
-### 🎓 Learning Outcome
-
-Successfully designed and developed a responsive college technical club landing page using HTML5 and Tailwind CSS.
-
-This assignment strengthened my frontend development fundamentals and understanding of responsive, accessible, and user-friendly web interfaces.
-
----
-
-## ✅ Week 2 – JavaScript ES6+ & Async Programming
-
-### Project: Interactive Weather & Task Management App
-
-### 📌 Project Overview
-
-The second week's assignment focused on modern JavaScript (ES6+) concepts, asynchronous programming, DOM manipulation, event handling, Fetch API, JSON processing, and browser-based application state management.
-
-Developed an interactive browser-based Weather and Study Planner application that loads simulated weather information from local JSON fixtures and provides task management functionality for organizing daily study activities.
-
-### 🎯 Objectives
-
-- Understand JavaScript ES6+ features.
-- Work with variables, functions, objects, and modules.
-- Implement DOM manipulation and event handling.
-- Understand Promises, Async/Await, and the JavaScript Event Loop.
-- Fetch and process JSON data asynchronously.
-- Manage application state and dynamically update the UI.
-- Implement error handling and request cancellation.
-- Store non-sensitive application data using Local Storage.
-- Write and execute JavaScript unit tests.
-
-### 🛠️ Technologies Used
-
-| Technology | Purpose |
-|---|---|
-| HTML5 | Application structure |
-| CSS3 | Responsive interface and styling |
-| JavaScript ES6+ | Application logic |
-| Fetch API | Asynchronous weather data loading |
-| JSON | Local weather fixtures |
-| Local Storage | Task and theme persistence |
-| AbortController | Cancel previous weather requests |
-| Node.js and npm | Development environment |
-| http-server | Local development server |
-
-### ✨ Key Features
-
-**1. Weather Dashboard**
-- Load simulated weather information for Guntur and Hyderabad.
-- Display temperature and weather conditions.
-- Dynamic weather information.
-- Loading indicators and error messages.
-- Refresh and retry functionality.
-- Request cancellation using AbortController.
-
-**2. Study Task Management**
-- Add new study tasks.
-- Assign High, Medium, and Low priorities.
-- Mark tasks as completed or open.
-- Delete individual tasks.
-- Undo recently deleted tasks.
-- Clear all completed tasks.
-
-**3. Task Filtering and Searching**
-- View all tasks.
-- Filter open tasks.
-- Filter completed tasks.
-- Search tasks using keywords.
-- Display task completion statistics and progress percentage.
-
-**4. Local Storage Persistence**
-- Save tasks using JSON.stringify().
-- Retrieve tasks using JSON.parse().
-- Validate stored records.
-- Handle invalid stored data.
-- Preserve the selected theme.
-
-**5. Dark and Light Mode**
-- Switch between dark and light themes.
-- Save the selected theme in Local Storage.
-
-**6. Error Handling and Validation**
-- Handle missing weather fixture files.
-- Handle malformed JSON responses.
-- Validate weather data.
-- Handle invalid stored task records.
-- Display loading and error states.
-
-### 📂 Project Structure
-
-```text
-week-02/
-│
-├── index.html
-├── app.js
-├── weather-guntur.json
-├── weather-hyderabad.json
-├── test.html
-└── README.md
-```
-
-### 📚 JavaScript Concepts Covered
-
-- Variables: let and const.
-- Primitive and reference data types.
-- Functions and arrow functions.
-- Destructuring and spread operators.
-- Template literals.
-- ES Modules.
-- Scope and closures.
-- DOM manipulation.
-- Event listeners and event handling.
-- Array methods: map(), filter(), find(), and reduce().
-- Promises and Async/Await.
-- Fetch API and JSON processing.
-- Try, Catch, and Finally.
-- JavaScript Event Loop and microtasks.
-- AbortController and request cancellation.
-- Local Storage and data validation.
-
-### ⚙️ Installation and Execution
-
-**Prerequisites:**
-- Node.js installed.
-- npm package manager.
-- Visual Studio Code or another code editor.
-
-**Step 1: Navigate to the project folder**
-
-```bash
-cd week-02
-```
-
-**Step 2: Start the local development server**
-
-```bash
-npx --yes http-server . -p 8080 -c-1
-```
-
-**Step 3: Open the application**
-
-```text
-http://127.0.0.1:8080
-```
-
-**Step 4: Access the automated testing page**
-
-```text
-http://127.0.0.1:8080/test.html
-```
-
-### 🧪 Testing and Validation
-
-- Tested weather fixture loading.
-- Verified task creation and completion.
-- Tested task filtering and searching.
-- Checked asynchronous Fetch API operations.
-- Tested missing files and invalid JSON responses.
-- Validated task data and Local Storage handling.
-- Executed JavaScript unit tests.
-
-### ⚠️ Important Note
-
-The weather information is loaded from local static JSON fixtures. The displayed temperature and weather conditions are simulated sample data and do not represent a real-time weather forecast.
-
-### 🎓 Learning Outcomes
-
-Through this assignment, I gained practical experience in modern JavaScript development, asynchronous programming, browser APIs, application state management, data persistence, and error handling.
-
-I also learned how to build interactive applications that respond to user actions while handling asynchronous operations without blocking the browser interface.
-
----
-
-# 📊 Internship Progress Tracker
-
-| Week | Assignment / Project | Technologies | Status |
-|---|---|---|---|
-| Week 1 | Responsive Landing Page | HTML5, Tailwind CSS | ✅ Completed |
-| Week 2 | Interactive Weather & Task App | JavaScript ES6+, Fetch API, JSON | ✅ Completed |
-| Week 3 | Upcoming Assignment | To be updated | ⏳ Upcoming |
-| Week 4 | Upcoming Assignment | To be updated | ⏳ Upcoming |
-| Week 5–16 | Weekly Assignments and Full-Stack Projects | MERN Stack, Next.js | ⏳ Upcoming |
-
----
-
-# 📁 Repository Structure
+## Repository Structure
 
 ```text
 Full-Stack-Web-Development-MERN-Internship-16-Weeks/
@@ -376,33 +32,349 @@ Full-Stack-Web-Development-MERN-Internship-16-Weeks/
 │   ├── package.json
 │   └── package-lock.json
 │
-└── week-02/
+├── week-02/
+│   ├── index.html
+│   ├── app.js
+│   ├── weather-guntur.json
+│   ├── weather-hyderabad.json
+│   ├── test.html
+│   └── README.md
+│
+└── week-03/
     ├── index.html
-    ├── app.js
-    ├── weather-guntur.json
-    ├── weather-hyderabad.json
-    ├── test.html
-    └── README.md
+    ├── package.json
+    ├── vite.config.js
+    ├── README.md
+    └── src/
+        ├── components/
+        │   ├── Navbar.jsx
+        │   ├── ApplicationForm.jsx
+        │   └── ApplicationItem.jsx
+        │
+        ├── pages/
+        │   ├── Overview.jsx
+        │   ├── Applications.jsx
+        │   ├── Profile.jsx
+        │   └── NotFound.jsx
+        │
+        ├── App.jsx
+        ├── main.jsx
+        └── index.css
 ```
 
 ---
 
-# 👨‍💻 About This Repository
+# Weekly Assignments
 
-This repository serves as a record of my 16-week Full Stack Web Development Internship journey.
+## Week 1 – Responsive Landing Page
 
-It includes:
+**Assignment:** Responsive Landing Page for a College Technical Club
 
-- Weekly assignments and practical implementations.
-- Source code and project documentation.
-- Technologies and concepts learned.
-- Testing and validation.
-- Progressive development of frontend and backend skills.
+### Project Overview
 
-I will continue updating this repository with new assignments, projects, and learning experiences throughout the internship.
+Designed and developed a responsive landing page for a college technical club named **Apex Developers Club** using HTML5 and Tailwind CSS.
 
-## 🚀 My Internship Journey
+The website provides information about the club, upcoming events, membership registration and contact details.
 
-**Learning. Building. Practicing. Improving.**
+### Technologies Used
 
-One week at a time, moving towards becoming a Full Stack Web Developer!
+- HTML5
+- Tailwind CSS
+- CSS Flexbox
+- CSS Grid
+
+### Features
+
+- Responsive navigation bar
+- Hero section with a call-to-action
+- Technical event cards
+- Membership registration form (frontend mockup)
+- Contact information section
+- Responsive layout for different screen sizes
+- Semantic HTML structure
+
+**Note:** The membership form is a static frontend mockup. Form submissions are not stored because a backend has not been connected.
+
+### How to Run
+
+```bash
+cd week-01
+npm install
+npx @tailwindcss/cli -i ./input.css -o ./output.css --watch
+```
+
+Open `index.html` in your browser.
+
+### Learning Outcomes
+
+- Understood HTML5 page structure.
+- Practiced responsive web design.
+- Learned Tailwind CSS utility classes.
+- Used Flexbox and Grid for layouts.
+- Created a static form interface.
+
+---
+
+## Week 2 – Weather & Study Planner Pro
+
+**Assignment:** Weather and Study Planner Web Application
+
+### Project Overview
+
+Developed an interactive web application combining a weather dashboard with a study task planner. The application uses local JSON weather fixtures and JavaScript to manage tasks and update the interface dynamically.
+
+### Technologies Used
+
+- HTML5
+- CSS3
+- JavaScript (ES6+)
+- JSON
+- LocalStorage
+
+### Features
+
+**Weather Dashboard**
+- Weather information using local JSON fixtures.
+- Guntur and Hyderabad sample weather data.
+- Temperature display and dynamic weather icons.
+- Humidity and wind information.
+- Loading and error states.
+- AbortController-based request handling.
+
+**Study Planner**
+- Add and manage study tasks.
+- High, Medium and Low task priorities.
+- Search tasks using keywords.
+- Filter tasks by completion status.
+- Completion progress bar.
+- Clear completed tasks.
+- Undo delete notification.
+- Dark and light theme support.
+- Theme preference persistence using LocalStorage.
+
+**Testing**
+- Separate `test.html` page.
+- Tests for empty arrays and task filtering.
+- Tests for immutable updates.
+- LocalStorage schema validation.
+
+### How to Run
+
+```bash
+cd week-02
+npx --yes http-server . -p 8080 -c-1
+```
+
+Open the application:
+
+```text
+http://127.0.0.1:8080
+```
+
+Open the test page:
+
+```text
+http://127.0.0.1:8080/test.html
+```
+
+**Note:** Weather information is based on local sample JSON files, not a live weather API.
+
+### Learning Outcomes
+
+- Practiced JavaScript DOM manipulation.
+- Worked with JSON data.
+- Learned LocalStorage.
+- Implemented search and filtering.
+- Practiced asynchronous request handling.
+- Understood basic frontend testing.
+
+---
+
+## Week 3 – React.js Components, Hooks & Routing
+
+**Assignment:** Multi-Page React Dashboard
+
+### Project Overview
+
+Developed a multi-page **College Placement Dashboard** for R.V.R. & J.C. College of Engineering using React.js, Vite and React Router.
+
+The application helps manage placement applications by allowing users to add company applications, track application statuses, filter records and view placement statistics.
+
+### Technologies Used
+
+- React.js
+- JavaScript (ES6+)
+- JSX
+- Vite
+- React Router DOM
+- HTML5
+- CSS3
+- LocalStorage
+- npm
+
+### Features
+
+**1. Overview Page**
+- Displays total placement applications.
+- Shows the number of applications in interview stage.
+- Displays the number of selected applications.
+- Provides quick navigation to the Applications page.
+
+**2. Applications Page**
+- Add new company applications.
+- Enter company name and job role.
+- Select application status.
+- Filter applications by status:
+  - All
+  - Applied
+  - Interview
+  - Selected
+- Update application status.
+- Delete application records.
+- Validate empty form fields.
+
+**3. Profile Page**
+- Displays college information.
+- Shows total applications submitted.
+- Displays selected application count.
+
+**4. Navigation**
+- React Router-based navigation.
+- Overview, Applications and Profile routes.
+- Active navigation link styling.
+- 404 Not Found page.
+- Browser back and forward navigation.
+
+**5. State Management**
+- Shared application data managed in the parent `App.jsx` component.
+- Controlled form inputs using `useState`.
+- `useEffect` for LocalStorage synchronization and page title updates.
+- Immutable updates using `map()` and `filter()`.
+- Stable application IDs using `crypto.randomUUID()`.
+- Derived dashboard statistics instead of duplicated state.
+- Application data persistence using LocalStorage.
+
+### Project Folder Structure
+
+```text
+week-03/
+│
+├── index.html
+├── package.json
+├── vite.config.js
+├── README.md
+│
+└── src/
+    ├── components/
+    │   ├── Navbar.jsx
+    │   ├── ApplicationForm.jsx
+    │   └── ApplicationItem.jsx
+    │
+    ├── pages/
+    │   ├── Overview.jsx
+    │   ├── Applications.jsx
+    │   ├── Profile.jsx
+    │   └── NotFound.jsx
+    │
+    ├── App.jsx
+    ├── main.jsx
+    └── index.css
+```
+
+### Installation and Setup
+
+**Step 1: Navigate to the project folder**
+
+```bash
+cd week-03
+```
+
+**Step 2: Install dependencies**
+
+```bash
+npm install
+```
+
+**Step 3: Start the development server**
+
+```bash
+npm run dev
+```
+
+**Step 4: Open the application**
+
+Visit the local URL displayed in the terminal, usually:
+
+```text
+http://localhost:5173
+```
+
+### Production Build
+
+To create a production-ready build:
+
+```bash
+npm run build
+```
+
+To preview the production build:
+
+```bash
+npm run preview
+```
+
+### Learning Outcomes
+
+- Understood React components and JSX.
+- Learned props and state management.
+- Practiced `useState` and `useEffect` hooks.
+- Implemented controlled forms.
+- Learned React Router and multi-page navigation.
+- Practiced immutable state updates.
+- Used stable keys for rendering lists.
+- Implemented LocalStorage persistence.
+- Understood component composition and state ownership.
+- Created a production build using Vite.
+
+### Important Deployment Note
+
+This project uses `BrowserRouter`. When deploying the application, configure the hosting platform to serve `index.html` for valid client-side routes such as `/applications` and `/profile`. This allows direct navigation and page refresh to work correctly.
+
+---
+
+## Internship Progress Tracker
+
+| Week | Topic | Assignment | Status |
+|---|---|---|---|
+| Week 1 | HTML, CSS & Tailwind CSS | Responsive Landing Page | Completed |
+| Week 2 | JavaScript & JSON | Weather & Study Planner Pro | Completed |
+| Week 3 | React.js, Hooks & Routing | Multi-Page Placement Dashboard | Completed |
+| Week 4 | To be updated | To be updated | Upcoming |
+| Week 5–16 | To be updated | To be updated | Upcoming |
+
+---
+
+## Overall Learning Goals
+
+- Build responsive and user-friendly web interfaces.
+- Develop interactive applications using JavaScript and React.
+- Understand frontend and backend development.
+- Work with databases and REST APIs.
+- Implement authentication and authorization.
+- Build and deploy full-stack applications.
+- Practice Git and GitHub version control.
+- Develop real-world projects through weekly assignments.
+
+---
+
+## Author
+
+**Peduri Naveen Kumar**
+
+B.Tech – Information Technology
+
+R.V.R. & J.C. College of Engineering (Autonomous), Guntur
+
+---
+
+*This repository is maintained as part of my 16-week Full Stack Web Development Internship. Each weekly folder contains the corresponding assignment, source code and documentation.*
