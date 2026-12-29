@@ -40,26 +40,27 @@ Full-Stack-Web-Development-MERN-Internship-16-Weeks/
 │   ├── test.html
 │   └── README.md
 │
-└── week-03/
-    ├── index.html
+├── week-03/
+│   ├── index.html
+│   ├── package.json
+│   ├── vite.config.js
+│   ├── README.md
+│   └── src/
+│       ├── components/
+│       ├── pages/
+│       ├── App.jsx
+│       ├── main.jsx
+│       └── index.css
+│
+└── week-04/
     ├── package.json
-    ├── vite.config.js
+    ├── package-lock.json
+    ├── validation.cjs
+    ├── app.cjs
+    ├── server.cjs
+    ├── test-api.sh
     ├── README.md
-    └── src/
-        ├── components/
-        │   ├── Navbar.jsx
-        │   ├── ApplicationForm.jsx
-        │   └── ApplicationItem.jsx
-        │
-        ├── pages/
-        │   ├── Overview.jsx
-        │   ├── Applications.jsx
-        │   ├── Profile.jsx
-        │   └── NotFound.jsx
-        │
-        ├── App.jsx
-        ├── main.jsx
-        └── index.css
+    └── index.html
 ```
 
 ---
@@ -134,6 +135,7 @@ Developed an interactive web application combining a weather dashboard with a st
 ### Features
 
 **Weather Dashboard**
+
 - Weather information using local JSON fixtures.
 - Guntur and Hyderabad sample weather data.
 - Temperature display and dynamic weather icons.
@@ -142,6 +144,7 @@ Developed an interactive web application combining a weather dashboard with a st
 - AbortController-based request handling.
 
 **Study Planner**
+
 - Add and manage study tasks.
 - High, Medium and Low task priorities.
 - Search tasks using keywords.
@@ -153,6 +156,7 @@ Developed an interactive web application combining a weather dashboard with a st
 - Theme preference persistence using LocalStorage.
 
 **Testing**
+
 - Separate `test.html` page.
 - Tests for empty arrays and task filtering.
 - Tests for immutable updates.
@@ -215,30 +219,30 @@ The application helps manage placement applications by allowing users to add com
 ### Features
 
 **1. Overview Page**
+
 - Displays total placement applications.
 - Shows the number of applications in interview stage.
 - Displays the number of selected applications.
 - Provides quick navigation to the Applications page.
 
 **2. Applications Page**
+
 - Add new company applications.
 - Enter company name and job role.
 - Select application status.
-- Filter applications by status:
-  - All
-  - Applied
-  - Interview
-  - Selected
+- Filter applications by status.
 - Update application status.
 - Delete application records.
 - Validate empty form fields.
 
 **3. Profile Page**
+
 - Displays college information.
 - Shows total applications submitted.
 - Displays selected application count.
 
 **4. Navigation**
+
 - React Router-based navigation.
 - Overview, Applications and Profile routes.
 - Active navigation link styling.
@@ -246,64 +250,24 @@ The application helps manage placement applications by allowing users to add com
 - Browser back and forward navigation.
 
 **5. State Management**
-- Shared application data managed in the parent `App.jsx` component.
+
+- Shared application data managed in the parent component.
 - Controlled form inputs using `useState`.
 - `useEffect` for LocalStorage synchronization and page title updates.
 - Immutable updates using `map()` and `filter()`.
-- Stable application IDs using `crypto.randomUUID()`.
-- Derived dashboard statistics instead of duplicated state.
+- Stable application IDs.
+- Derived dashboard statistics.
 - Application data persistence using LocalStorage.
-
-### Project Folder Structure
-
-```text
-week-03/
-│
-├── index.html
-├── package.json
-├── vite.config.js
-├── README.md
-│
-└── src/
-    ├── components/
-    │   ├── Navbar.jsx
-    │   ├── ApplicationForm.jsx
-    │   └── ApplicationItem.jsx
-    │
-    ├── pages/
-    │   ├── Overview.jsx
-    │   ├── Applications.jsx
-    │   ├── Profile.jsx
-    │   └── NotFound.jsx
-    │
-    ├── App.jsx
-    ├── main.jsx
-    └── index.css
-```
 
 ### Installation and Setup
 
-**Step 1: Navigate to the project folder**
-
 ```bash
 cd week-03
-```
-
-**Step 2: Install dependencies**
-
-```bash
 npm install
-```
-
-**Step 3: Start the development server**
-
-```bash
 npm run dev
 ```
 
-**Step 4: Open the application**
-
-Visit the local URL displayed in the terminal, usually:
+Open the local URL displayed in the terminal, usually:
 
 ```text
 http://localhost:5173
@@ -311,15 +275,8 @@ http://localhost:5173
 
 ### Production Build
 
-To create a production-ready build:
-
 ```bash
 npm run build
-```
-
-To preview the production build:
-
-```bash
 npm run preview
 ```
 
@@ -336,21 +293,266 @@ npm run preview
 - Understood component composition and state ownership.
 - Created a production build using Vite.
 
-### Important Deployment Note
+---
 
-This project uses `BrowserRouter`. When deploying the application, configure the hosting platform to serve `index.html` for valid client-side routes such as `/applications` and `/profile`. This allows direct navigation and page refresh to work correctly.
+## Week 4 – Node.js & Express REST APIs
+
+**Weekly Deliverable:** REST API Server with Validation
+
+### Project Overview
+
+Developed an **Event Registration REST API** using Node.js and Express 5 for R.V.R. & J.C. College of Engineering's **INNOVEX 2026 – Jnana Manthana 2K26**.
+
+The project provides REST API endpoints to manage event registrations, validate user input, retrieve registration records, update attendance status and delete registrations.
+
+It also includes a registration dashboard UI and a shell script for testing API endpoints.
+
+### Technologies Used
+
+- Node.js
+- Express.js 5
+- JavaScript (CommonJS)
+- REST API
+- JSON
+- HTTP Methods
+- Node.js Crypto (`randomUUID`)
+- HTML5
+- CSS3
+- LocalStorage
+- Bash and cURL
+
+### Project Features
+
+**1. Event Information**
+
+- Displays event information for Jnana Manthana 2K26.
+- Lists available technical events.
+- Shows college and event details.
+- Provides event codes and registration fee information.
+
+**2. Registration Management**
+
+- Register new event participants.
+- Generate unique registration IDs.
+- View all registrations.
+- Retrieve an individual registration.
+- Update registration details.
+- Update attendance status.
+- Delete registration records.
+
+**3. Input Validation**
+
+- Validates attendee names.
+- Validates roll number format.
+- Validates event codes.
+- Checks attendance values as Boolean.
+- Rejects unknown fields.
+- Prevents blank and invalid inputs.
+- Enforces maximum input lengths.
+
+**4. Filtering and Pagination**
+
+- Filter registrations by attendance status.
+- Filter registrations by event code.
+- Supports `limit` and `offset` query parameters.
+- Restricts maximum page size.
+
+**5. Error Handling**
+
+- Handles malformed JSON.
+- Handles oversized request bodies.
+- Returns meaningful HTTP status codes.
+- Provides consistent JSON error responses.
+- Prevents internal stack traces from being exposed to clients.
+- Handles missing registration IDs and unknown routes.
+
+**6. Registration Dashboard UI**
+
+- Displays total registrations.
+- Shows attended and pending registrations.
+- Provides a registration form.
+- Filters registrations by event.
+- Allows check-in and delete actions.
+- Displays an HTTP API Inspector-style activity log.
+
+**Note:** The included HTML dashboard currently uses LocalStorage for its registration data and simulates API activity in its interface. The Express API is a separate backend and is tested using the supplied cURL script; the UI is not yet connected to the API.
+
+### Project Folder Structure
+
+```text
+week-04/
+│
+├── package.json
+├── package-lock.json
+│
+├── validation.cjs
+├── app.cjs
+├── server.cjs
+│
+├── test-api.sh
+├── README.md
+└── index.html
+```
+
+**File Description**
+
+| File             | Purpose                                         |
+| ---------------- | ----------------------------------------------- |
+| `package.json`   | Project configuration and dependencies          |
+| `validation.cjs` | Registration input validation and query parsing |
+| `app.cjs`        | Express application and REST API routes         |
+| `server.cjs`     | Starts the API server                           |
+| `test-api.sh`    | Tests API endpoints using cURL                  |
+| `index.html`     | Event registration dashboard UI                 |
+| `README.md`      | Project documentation                           |
+
+### Installation and Setup
+
+**Step 1: Navigate to the project folder**
+
+```bash
+cd week-04
+```
+
+**Step 2: Install dependencies**
+
+```bash
+npm install
+```
+
+**Step 3: Start the Express server**
+
+```bash
+npm start
+```
+
+The API server runs at:
+
+```text
+http://127.0.0.1:3000
+```
+
+### REST API Endpoints
+
+| Method | Endpoint             | Description                     | Success Status |
+| ------ | -------------------- | ------------------------------- | -------------- |
+| GET    | `/events`            | Get available event information | 200            |
+| GET    | `/registrations`     | Get all registrations           | 200            |
+| GET    | `/registrations/:id` | Get a registration by ID        | 200            |
+| POST   | `/registrations`     | Create a new registration       | 201            |
+| PATCH  | `/registrations/:id` | Update registration details     | 200            |
+| DELETE | `/registrations/:id` | Delete a registration           | 204            |
+
+### Example API Requests
+
+**1. Get all events**
+
+```bash
+curl -i http://127.0.0.1:3000/events
+```
+
+**2. Create a registration**
+
+```bash
+curl -i -X POST http://127.0.0.1:3000/registrations \
+-H "Content-Type: application/json" \
+-d '{"attendeeName":"Asha Rao","rollNumber":"Y23IT001","eventCode":"JM-WEB-26","attended":false}'
+```
+
+**3. Get all registrations**
+
+```bash
+curl -i http://127.0.0.1:3000/registrations
+```
+
+**4. Filter registrations by event**
+
+```bash
+curl -i "http://127.0.0.1:3000/registrations?eventCode=JM-WEB-26&limit=10&offset=0"
+```
+
+**5. Update attendance**
+
+```bash
+curl -i -X PATCH http://127.0.0.1:3000/registrations/REGISTRATION_ID \
+-H "Content-Type: application/json" \
+-d '{"attended":true}'
+```
+
+Replace `REGISTRATION_ID` with an actual registration ID returned by the POST request.
+
+**6. Delete a registration**
+
+```bash
+curl -i -X DELETE http://127.0.0.1:3000/registrations/REGISTRATION_ID
+```
+
+### API Testing
+
+Open a second terminal while the server is running:
+
+```bash
+cd week-04
+npm run test:curl
+```
+
+The test script checks:
+
+- Event listing.
+- Successful registration creation.
+- Registration filtering.
+- Attendance updates.
+- Invalid JSON.
+- Wrong field types.
+- Invalid roll number format.
+- Unknown fields.
+- Missing registration IDs.
+- Successful deletion.
+- Repeated deletion.
+
+### HTTP Status Codes
+
+| Status Code | Meaning               | Example                         |
+| ----------- | --------------------- | ------------------------------- |
+| 200         | OK                    | Retrieve or update registration |
+| 201         | Created               | New registration                |
+| 204         | No Content            | Successful deletion             |
+| 400         | Bad Request           | Invalid input or JSON           |
+| 404         | Not Found             | Missing registration or route   |
+| 413         | Payload Too Large     | Oversized request body          |
+| 500         | Internal Server Error | Unexpected server failure       |
+
+### Important Limitations
+
+- **No Database Persistence:** Registrations are stored in an in-memory JavaScript `Map`. Data is cleared when the server restarts.
+- **No Authentication:** The API does not currently implement login or authorization.
+- **Frontend Integration:** The HTML dashboard uses LocalStorage and is not yet connected to the Express backend.
+- **Local Development:** The server listens on `127.0.0.1` for local testing.
+
+### Learning Outcomes
+
+- Understood the Node.js runtime and asynchronous I/O.
+- Learned to create a server using Express 5.
+- Practiced REST API design.
+- Implemented GET, POST, PATCH and DELETE operations.
+- Learned middleware and request-body parsing.
+- Implemented server-side validation.
+- Practiced HTTP status codes and JSON responses.
+- Handled malformed JSON and API errors.
+- Used cURL to test API endpoints.
+- Understood in-memory data storage and its limitations.
 
 ---
 
 ## Internship Progress Tracker
 
-| Week | Topic | Assignment | Status |
-|---|---|---|---|
-| Week 1 | HTML, CSS & Tailwind CSS | Responsive Landing Page | Completed |
-| Week 2 | JavaScript & JSON | Weather & Study Planner Pro | Completed |
-| Week 3 | React.js, Hooks & Routing | Multi-Page Placement Dashboard | Completed |
-| Week 4 | To be updated | To be updated | Upcoming |
-| Week 5–16 | To be updated | To be updated | Upcoming |
+| Week      | Topic                       | Assignment                      | Status    |
+| --------- | --------------------------- | ------------------------------- | --------- |
+| Week 1    | HTML, CSS & Tailwind CSS    | Responsive Landing Page         | Completed |
+| Week 2    | JavaScript & JSON           | Weather & Study Planner Pro     | Completed |
+| Week 3    | React.js, Hooks & Routing   | Multi-Page Placement Dashboard  | Completed |
+| Week 4    | Node.js & Express REST APIs | REST API Server with Validation | Completed |
+| Week 5–16 | To be updated               | To be updated                   | Upcoming  |
 
 ---
 
