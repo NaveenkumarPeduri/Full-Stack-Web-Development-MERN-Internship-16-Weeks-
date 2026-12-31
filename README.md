@@ -10,7 +10,7 @@ The internship focuses on building responsive user interfaces, developing intera
 - JavaScript (ES6+)
 - React.js and React Router
 - Node.js and Express.js
-- MongoDB and PostgreSQL
+- MongoDB and Mongoose
 - REST APIs and JWT Authentication
 - Git and GitHub
 - Docker and deployment
@@ -52,15 +52,32 @@ Full-Stack-Web-Development-MERN-Internship-16-Weeks/
 │       ├── main.jsx
 │       └── index.css
 │
-└── week-04/
-    ├── package.json
-    ├── package-lock.json
-    ├── validation.cjs
-    ├── app.cjs
-    ├── server.cjs
-    ├── test-api.sh
+├── week-04/
+│   ├── package.json
+│   ├── package-lock.json
+│   ├── validation.cjs
+│   ├── app.cjs
+│   ├── server.cjs
+│   ├── test-api.sh
+│   ├── README.md
+│   └── index.html
+│
+└── week-05/
     ├── README.md
-    └── index.html
+    ├── server/
+    │   ├── package.json
+    │   ├── .env.example
+    │   ├── server.cjs
+    │   └── test-auth.sh
+    │
+    └── client/
+        ├── package.json
+        ├── vite.config.js
+        ├── index.html
+        └── src/
+            ├── App.jsx
+            ├── main.jsx
+            └── index.css
 ```
 
 ---
@@ -86,13 +103,13 @@ The website provides information about the club, upcoming events, membership reg
 
 ### Features
 
-- Responsive navigation bar
-- Hero section with a call-to-action
-- Technical event cards
-- Membership registration form (frontend mockup)
-- Contact information section
-- Responsive layout for different screen sizes
-- Semantic HTML structure
+- Responsive navigation bar.
+- Hero section with a call-to-action.
+- Technical event cards.
+- Membership registration form (frontend mockup).
+- Contact information section.
+- Responsive layout for different screen sizes.
+- Semantic HTML structure.
 
 **Note:** The membership form is a static frontend mockup. Form submissions are not stored because a backend has not been connected.
 
@@ -321,7 +338,7 @@ It also includes a registration dashboard UI and a shell script for testing API 
 - LocalStorage
 - Bash and cURL
 
-### Project Features
+### Features
 
 **1. Event Information**
 
@@ -375,7 +392,7 @@ It also includes a registration dashboard UI and a shell script for testing API 
 - Allows check-in and delete actions.
 - Displays an HTTP API Inspector-style activity log.
 
-**Note:** The included HTML dashboard currently uses LocalStorage for its registration data and simulates API activity in its interface. The Express API is a separate backend and is tested using the supplied cURL script; the UI is not yet connected to the API.
+**Note:** The included HTML dashboard uses LocalStorage for its registration data and is not connected to the Express backend.
 
 ### Project Folder Structure
 
@@ -384,45 +401,19 @@ week-04/
 │
 ├── package.json
 ├── package-lock.json
-│
 ├── validation.cjs
 ├── app.cjs
 ├── server.cjs
-│
 ├── test-api.sh
 ├── README.md
 └── index.html
 ```
 
-**File Description**
-
-| File             | Purpose                                         |
-| ---------------- | ----------------------------------------------- |
-| `package.json`   | Project configuration and dependencies          |
-| `validation.cjs` | Registration input validation and query parsing |
-| `app.cjs`        | Express application and REST API routes         |
-| `server.cjs`     | Starts the API server                           |
-| `test-api.sh`    | Tests API endpoints using cURL                  |
-| `index.html`     | Event registration dashboard UI                 |
-| `README.md`      | Project documentation                           |
-
 ### Installation and Setup
-
-**Step 1: Navigate to the project folder**
 
 ```bash
 cd week-04
-```
-
-**Step 2: Install dependencies**
-
-```bash
 npm install
-```
-
-**Step 3: Start the Express server**
-
-```bash
 npm start
 ```
 
@@ -434,100 +425,28 @@ http://127.0.0.1:3000
 
 ### REST API Endpoints
 
-| Method | Endpoint             | Description                     | Success Status |
-| ------ | -------------------- | ------------------------------- | -------------- |
-| GET    | `/events`            | Get available event information | 200            |
-| GET    | `/registrations`     | Get all registrations           | 200            |
-| GET    | `/registrations/:id` | Get a registration by ID        | 200            |
-| POST   | `/registrations`     | Create a new registration       | 201            |
-| PATCH  | `/registrations/:id` | Update registration details     | 200            |
-| DELETE | `/registrations/:id` | Delete a registration           | 204            |
-
-### Example API Requests
-
-**1. Get all events**
-
-```bash
-curl -i http://127.0.0.1:3000/events
-```
-
-**2. Create a registration**
-
-```bash
-curl -i -X POST http://127.0.0.1:3000/registrations \
--H "Content-Type: application/json" \
--d '{"attendeeName":"Asha Rao","rollNumber":"Y23IT001","eventCode":"JM-WEB-26","attended":false}'
-```
-
-**3. Get all registrations**
-
-```bash
-curl -i http://127.0.0.1:3000/registrations
-```
-
-**4. Filter registrations by event**
-
-```bash
-curl -i "http://127.0.0.1:3000/registrations?eventCode=JM-WEB-26&limit=10&offset=0"
-```
-
-**5. Update attendance**
-
-```bash
-curl -i -X PATCH http://127.0.0.1:3000/registrations/REGISTRATION_ID \
--H "Content-Type: application/json" \
--d '{"attended":true}'
-```
-
-Replace `REGISTRATION_ID` with an actual registration ID returned by the POST request.
-
-**6. Delete a registration**
-
-```bash
-curl -i -X DELETE http://127.0.0.1:3000/registrations/REGISTRATION_ID
-```
+| Method | Endpoint | Description | Success Status |
+|---|---|---|---|
+| GET | `/events` | Get available event information | 200 |
+| GET | `/registrations` | Get all registrations | 200 |
+| GET | `/registrations/:id` | Get a registration by ID | 200 |
+| POST | `/registrations` | Create a new registration | 201 |
+| PATCH | `/registrations/:id` | Update registration details | 200 |
+| DELETE | `/registrations/:id` | Delete a registration | 204 |
 
 ### API Testing
-
-Open a second terminal while the server is running:
 
 ```bash
 cd week-04
 npm run test:curl
 ```
 
-The test script checks:
-
-- Event listing.
-- Successful registration creation.
-- Registration filtering.
-- Attendance updates.
-- Invalid JSON.
-- Wrong field types.
-- Invalid roll number format.
-- Unknown fields.
-- Missing registration IDs.
-- Successful deletion.
-- Repeated deletion.
-
-### HTTP Status Codes
-
-| Status Code | Meaning               | Example                         |
-| ----------- | --------------------- | ------------------------------- |
-| 200         | OK                    | Retrieve or update registration |
-| 201         | Created               | New registration                |
-| 204         | No Content            | Successful deletion             |
-| 400         | Bad Request           | Invalid input or JSON           |
-| 404         | Not Found             | Missing registration or route   |
-| 413         | Payload Too Large     | Oversized request body          |
-| 500         | Internal Server Error | Unexpected server failure       |
-
 ### Important Limitations
 
-- **No Database Persistence:** Registrations are stored in an in-memory JavaScript `Map`. Data is cleared when the server restarts.
-- **No Authentication:** The API does not currently implement login or authorization.
-- **Frontend Integration:** The HTML dashboard uses LocalStorage and is not yet connected to the Express backend.
-- **Local Development:** The server listens on `127.0.0.1` for local testing.
+- Registrations are stored in an in-memory JavaScript `Map`.
+- Data is cleared when the server restarts.
+- Authentication and authorization are not implemented.
+- The HTML dashboard is not yet connected to the Express API.
 
 ### Learning Outcomes
 
@@ -538,21 +457,370 @@ The test script checks:
 - Learned middleware and request-body parsing.
 - Implemented server-side validation.
 - Practiced HTTP status codes and JSON responses.
-- Handled malformed JSON and API errors.
 - Used cURL to test API endpoints.
 - Understood in-memory data storage and its limitations.
 
 ---
 
+## Week 5 – MongoDB, Mongoose & JWT Authentication
+
+**Weekly Deliverable:** Authenticated Full Stack App
+
+### Project Overview
+
+Developed an **Authenticated Full Stack Task Management Application** for R.V.R. & J.C. College of Engineering using React.js, Node.js, Express.js, MongoDB and Mongoose.
+
+The application allows users to register and log in securely, create personal tasks, update task status, delete tasks and view their own task information.
+
+JWT authentication is used to protect API endpoints, while MongoDB stores user accounts and task records.
+
+### Technologies Used
+
+**Frontend**
+- React.js
+- JavaScript (ES6+)
+- Vite
+- HTML5
+- CSS3
+
+**Backend**
+- Node.js
+- Express.js 5
+- MongoDB
+- Mongoose
+- bcryptjs
+- JSON Web Token (JWT)
+- REST API
+
+### Features
+
+**1. User Registration**
+
+- Register using an email address and password.
+- Validate email format.
+- Enforce password length requirements.
+- Hash passwords using bcrypt.
+- Prevent duplicate email registrations.
+- Return appropriate registration responses.
+
+**2. User Login and Authentication**
+
+- Authenticate users using email and password.
+- Verify passwords using bcrypt.
+- Generate signed JWT access tokens.
+- Use HS256 token signing.
+- Set a short token expiration time of 15 minutes.
+- Verify token signature, issuer, audience and expiry.
+- Protect task endpoints using authentication middleware.
+
+**3. Private Task Management**
+
+- Add new personal tasks.
+- Display authenticated user's tasks.
+- Mark tasks as completed or pending.
+- Delete tasks.
+- Set task priority:
+  - High
+  - Medium
+  - Low
+- Search tasks by title.
+- Filter tasks by completion status.
+- Display total, open and completed task counts.
+- Show task completion progress.
+
+**4. Database Management**
+
+- Store users in MongoDB.
+- Store tasks in MongoDB.
+- Use Mongoose schemas and models.
+- Store hashed passwords instead of plaintext passwords.
+- Apply a unique email index.
+- Associate each task with its authenticated owner.
+- Use a compound index for owner-based task queries.
+
+**5. Authorization and Security**
+
+- Use Bearer token authentication.
+- Retrieve the user identity from the verified JWT.
+- Restrict task queries to the authenticated owner.
+- Prevent users from accessing another user's tasks.
+- Validate MongoDB ObjectIds.
+- Validate task titles, completion values and priorities.
+- Handle duplicate account registration.
+- Keep the JWT signing secret in server environment variables.
+- Clear the client session when an unauthorized response occurs.
+
+**6. User Interface**
+
+- React-based private task dashboard.
+- Registration and login forms.
+- Dark and light theme switching.
+- Task search and filtering.
+- Task progress display.
+- Refresh and logout controls.
+- Live API Inspector showing HTTP request activity.
+- Loading, error and success messages.
+
+### Project Folder Structure
+
+```text
+week-05/
+│
+├── README.md
+│
+├── server/
+│   ├── package.json
+│   ├── .env.example
+│   ├── server.cjs
+│   └── test-auth.sh
+│
+└── client/
+    ├── package.json
+    ├── vite.config.js
+    ├── index.html
+    │
+    └── src/
+        ├── App.jsx
+        ├── main.jsx
+        └── index.css
+```
+
+### Prerequisites
+
+- Node.js 22.12 or later.
+- npm.
+- MongoDB running locally or an appropriately secured development MongoDB instance.
+- A terminal or command prompt.
+
+### Installation and Setup
+
+**Step 1: Start the MongoDB service**
+
+Make sure MongoDB is running on:
+
+```text
+mongodb://127.0.0.1:27017
+```
+
+**Step 2: Configure the backend**
+
+Open a terminal:
+
+```bash
+cd week-05/server
+npm install
+```
+
+Set the MongoDB connection string and generate a development JWT secret:
+
+```bash
+export MONGO_URI="mongodb://127.0.0.1:27017/visionspark_auth"
+
+export JWT_SECRET=$(node -e "process.stdout.write(require('node:crypto').randomBytes(32).toString('hex'))")
+```
+
+**Windows PowerShell:**
+
+```powershell
+$env:MONGO_URI="mongodb://127.0.0.1:27017/visionspark_auth"
+
+$env:JWT_SECRET=(node -e "process.stdout.write(require('node:crypto').randomBytes(32).toString('hex'))")
+```
+
+**Step 3: Start the backend server**
+
+```bash
+npm start
+```
+
+The backend runs at:
+
+```text
+http://127.0.0.1:3000
+```
+
+**Step 4: Start the React frontend**
+
+Open another terminal:
+
+```bash
+cd week-05/client
+npm install
+npm run dev
+```
+
+Open the Vite URL displayed in the terminal, usually:
+
+```text
+http://localhost:5173
+```
+
+The Vite development proxy forwards `/register`, `/login` and `/tasks` requests to the backend.
+
+### REST API Endpoints
+
+| Method | Endpoint | Authentication | Description |
+|---|---|---|---|
+| POST | `/register` | Public | Register a new user |
+| POST | `/login` | Public | Authenticate and receive JWT |
+| GET | `/tasks` | Bearer Token | Retrieve the user's tasks |
+| POST | `/tasks` | Bearer Token | Create a task |
+| PATCH | `/tasks/:id` | Bearer Token | Update a task |
+| DELETE | `/tasks/:id` | Bearer Token | Delete a task |
+
+### Example API Requests
+
+**1. Register a user**
+
+```bash
+curl -i -X POST http://127.0.0.1:3000/register \
+-H "Content-Type: application/json" \
+-d '{"email":"student1@rvrjc.ac.in","password":"StrongPassword123!"}'
+```
+
+**2. Login**
+
+```bash
+curl -i -X POST http://127.0.0.1:3000/login \
+-H "Content-Type: application/json" \
+-d '{"email":"student1@rvrjc.ac.in","password":"StrongPassword123!"}'
+```
+
+The successful login response contains a JWT access token.
+
+**3. Retrieve tasks**
+
+Replace `YOUR_TOKEN` with the token returned by login.
+
+```bash
+curl -i http://127.0.0.1:3000/tasks \
+-H "Authorization: Bearer YOUR_TOKEN"
+```
+
+**4. Create a task**
+
+```bash
+curl -i -X POST http://127.0.0.1:3000/tasks \
+-H "Content-Type: application/json" \
+-H "Authorization: Bearer YOUR_TOKEN" \
+-d '{"title":"Complete Week 5 assignment","priority":"high"}'
+```
+
+**5. Update a task**
+
+```bash
+curl -i -X PATCH http://127.0.0.1:3000/tasks/TASK_ID \
+-H "Content-Type: application/json" \
+-H "Authorization: Bearer YOUR_TOKEN" \
+-d '{"done":true}'
+```
+
+**6. Delete a task**
+
+```bash
+curl -i -X DELETE http://127.0.0.1:3000/tasks/TASK_ID \
+-H "Authorization: Bearer YOUR_TOKEN"
+```
+
+Replace `TASK_ID` with the actual MongoDB task ID.
+
+### Authentication and Authorization Flow
+
+```text
+User Registration
+       |
+       v
+Password Validation
+       |
+       v
+bcrypt Password Hashing
+       |
+       v
+MongoDB User Collection
+       |
+       v
+User Login
+       |
+       v
+Password Verification
+       |
+       v
+JWT Token Generation
+       |
+       v
+Authenticated API Request
+       |
+       v
+JWT Verification Middleware
+       |
+       v
+Owner-Scoped MongoDB Query
+       |
+       v
+Private Task Response
+```
+
+### API Testing
+
+The project includes a shell script for testing authentication and authorization.
+
+With the backend running, open another terminal:
+
+```bash
+cd week-05/server
+bash test-auth.sh
+```
+
+The script covers:
+
+- User registration.
+- Duplicate email registration.
+- User login.
+- Creating a task with a valid token.
+- Registering and logging in a second user.
+- Attempting to update another user's task.
+- Attempting to delete another user's task.
+- Accessing protected routes without a token.
+- Invalid MongoDB ObjectId handling.
+
+### Security and Important Notes
+
+- Passwords are stored as bcrypt hashes using a cost factor of 12.
+- The JWT access token expires after 15 minutes.
+- The client keeps the token in React memory rather than LocalStorage.
+- Task queries are restricted using the authenticated user's ID.
+- A user cannot access another user's tasks merely by knowing their task ID.
+- The `.env.example` file contains placeholder configuration only.
+- Never commit actual JWT secrets, passwords or database credentials.
+- This is an educational development project and needs additional production security measures such as HTTPS, rate limiting, refresh-token handling and account recovery before public deployment.
+
+### Learning Outcomes
+
+- Understood MongoDB documents and collections.
+- Learned Mongoose schemas and models.
+- Connected an Express application to MongoDB.
+- Implemented user registration and login.
+- Learned password hashing using bcrypt.
+- Implemented JWT-based authentication.
+- Practiced authentication middleware.
+- Implemented owner-based authorization.
+- Created protected REST API endpoints.
+- Connected a React frontend to an Express backend.
+- Used environment variables for server configuration.
+- Tested authentication and cross-account access restrictions.
+
+---
+
 ## Internship Progress Tracker
 
-| Week      | Topic                       | Assignment                      | Status    |
-| --------- | --------------------------- | ------------------------------- | --------- |
-| Week 1    | HTML, CSS & Tailwind CSS    | Responsive Landing Page         | Completed |
-| Week 2    | JavaScript & JSON           | Weather & Study Planner Pro     | Completed |
-| Week 3    | React.js, Hooks & Routing   | Multi-Page Placement Dashboard  | Completed |
-| Week 4    | Node.js & Express REST APIs | REST API Server with Validation | Completed |
-| Week 5–16 | To be updated               | To be updated                   | Upcoming  |
+| Week | Topic | Assignment | Status |
+|---|---|---|---|
+| Week 1 | HTML, CSS & Tailwind CSS | Responsive Landing Page | Completed |
+| Week 2 | JavaScript & JSON | Weather & Study Planner Pro | Completed |
+| Week 3 | React.js, Hooks & Routing | Multi-Page Placement Dashboard | Completed |
+| Week 4 | Node.js & Express REST APIs | REST API Server with Validation | Completed |
+| Week 5 | MongoDB, Mongoose & JWT Auth | Authenticated Full Stack App | Completed |
+| Week 6–16 | To be updated | To be updated | Upcoming |
 
 ---
 
